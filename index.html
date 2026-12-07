@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zona Sul F.C. — Futebol gratuito para crianças do Rio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--verde:#1A4731;--verde-md:#256043;--verde-lt:#2d7a56;--ouro:#C9992A;--ouro-lt:#E8B84B;--creme:#F7F4EE;--branco:#FFFFFF;--cinza:#6B7280;--preto:#0F1A14;--r:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--creme);color:var(--preto);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--preto);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.45rem 1.5rem .5rem;height:auto;position:fixed}
+.nav-logo{display:flex;flex-direction:column;align-items:center;gap:.3rem;text-decoration:none}
+.nav-escudo{width:42px;height:42px;object-fit:contain}
+.nav-nome{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.1em;color:var(--ouro);line-height:1}
+.nav-links{display:flex;gap:1.4rem;list-style:none;margin-top:.3rem}
+.nav-links a{font-size:.72rem;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.65);transition:color .2s;text-transform:uppercase}
+.nav-links a:hover{color:var(--ouro-lt)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;position:absolute;right:1.5rem;top:50%;transform:translateY(-50%)}
+.hamburger span{display:block;width:24px;height:2px;background:var(--branco);border-radius:2px;transition:all .25s}
+.mobile-menu{display:none;position:fixed;top:90px;left:0;right:0;background:var(--preto);padding:1rem 1.5rem 1.5rem;z-index:99;border-top:1px solid rgba(255,255,255,.1)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:.65rem 0;color:rgba(255,255,255,.75);font-size:.9rem;font-weight:500;border-bottom:1px solid rgba(255,255,255,.07);transition:color .2s}
+.mobile-menu a:hover{color:var(--ouro-lt)}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--preto);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 1.5rem 3rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,#256043 0%,transparent 70%);opacity:.5;pointer-events:none}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.12;pointer-events:none}
+.hero-escudo{width:min(200px,45vw);margin-bottom:2rem;animation:floatUp .8s ease both;position:relative;z-index:1;object-fit:contain;filter:drop-shadow(0 8px 24px rgba(0,0,0,.5))}
+@keyframes floatUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3.2rem,10vw,7rem);line-height:.95;letter-spacing:.03em;color:var(--branco);animation:floatUp .8s .1s ease both;position:relative;z-index:1}
+.hero h1 span{color:var(--ouro)}
+.hero-sub{margin-top:1.1rem;font-size:clamp(.95rem,2.5vw,1.15rem);color:rgba(255,255,255,.65);max-width:46ch;animation:floatUp .8s .2s ease both;position:relative;z-index:1}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;animation:floatUp .8s .3s ease both;position:relative;z-index:1}
+.stat{text-align:center}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;line-height:1;color:var(--ouro)}
+.stat-label{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.5);letter-spacing:.05em;text-transform:uppercase;margin-top:.2rem}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:2.5rem;animation:floatUp .8s .4s ease both;position:relative;z-index:1}
+.btn{display:inline-block;padding:.75rem 1.75rem;font-weight:700;font-size:.88rem;letter-spacing:.04em;border-radius:var(--r);cursor:pointer;border:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.btn-ouro{background:var(--ouro);color:var(--preto)}
+.btn-ghost{background:transparent;color:var(--branco);border:1.5px solid rgba(255,255,255,.35)}
+.btn-ghost:hover{border-color:var(--ouro-lt);color:var(--ouro-lt)}
+.hero-scroll{margin-top:3.5rem;position:relative;z-index:1;animation:bounce 2s 1.2s ease infinite;color:rgba(255,255,255,.3);font-size:1.5rem}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+/* SEÇÕES */
+section{scroll-margin-top:95px}
+.container{max-width:1100px;margin:0 auto;padding:0 1.5rem}
+.sec-verde{background:var(--verde);color:var(--branco);padding:5rem 0}
+.sec-creme{background:var(--creme);color:var(--preto);padding:5rem 0}
+.sec-branco{background:var(--branco);color:var(--preto);padding:5rem 0}
+.sec-preto{background:var(--preto);color:var(--branco);padding:5rem 0}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.2rem,6vw,3.5rem);line-height:1;letter-spacing:.03em;margin-bottom:.5rem}
+.sec-title .ouro{color:var(--ouro)}
+.sec-title.on-dark{color:var(--branco)}
+.sec-title.on-light{color:var(--verde)}
+.sec-lead{font-size:1.05rem;color:var(--cinza);max-width:58ch;margin-bottom:3rem;line-height:1.7}
+.sec-lead.on-dark{color:rgba(255,255,255,.65)}
+.divider-ouro{width:48px;height:3px;background:var(--ouro);border-radius:2px;margin:.75rem 0 1.5rem}
+
+/* FUNDAÇÃO */
+.fundacao-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.fundacao-foto{border-radius:var(--r);overflow:hidden;border:2px solid rgba(201,153,42,.3)}
+.fundacao-foto img{width:100%;height:300px;object-fit:cover}
+.timeline{margin-top:2rem;display:flex;flex-direction:column}
+.tl-item{display:flex;align-items:flex-start;gap:1rem;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.tl-item:last-child{border-bottom:none}
+.tl-dot{width:10px;height:10px;min-width:10px;background:var(--ouro);border-radius:50%;margin-top:.35rem}
+.tl-data{font-family:'Bebas Neue',sans-serif;font-size:.95rem;color:var(--ouro);letter-spacing:.05em;min-width:90px}
+.tl-desc{font-size:.88rem;color:rgba(255,255,255,.7);line-height:1.5}
+.fundacao-nums{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+.num-card{background:rgba(255,255,255,.07);border:1px solid rgba(201,153,42,.3);border-radius:var(--r);padding:1.5rem;text-align:center}
+.num-card .big{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;line-height:1;color:var(--ouro)}
+.num-card .lbl{font-size:.78rem;color:rgba(255,255,255,.55);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:.3rem}
+.local-fundacao{margin-top:1.5rem;padding:1rem 1.25rem;background:rgba(255,255,255,.07);border-left:3px solid var(--ouro);border-radius:0 var(--r) var(--r) 0;font-size:.88rem;color:rgba(255,255,255,.75)}
+
+/* QUEM SOMOS */
+.missao-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;margin-top:2.5rem}
+.missao-card{padding:2rem 1.5rem;border-radius:var(--r);background:var(--branco);border-top:3px solid var(--verde)}
+.missao-icon{font-size:2rem;margin-bottom:1rem}
+.missao-card h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--verde);letter-spacing:.04em;margin-bottom:.5rem}
+.missao-card p{font-size:.9rem;color:var(--cinza);line-height:1.65}
+
+/* GALERIA FOTOS */
+.foto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.75rem}
+.foto-item{border-radius:var(--r);overflow:hidden;cursor:pointer;position:relative}
+.foto-item img{width:100%;height:200px;object-fit:cover;transition:transform .3s}
+.foto-item:hover img{transform:scale(1.05)}
+.foto-item .overlay{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .3s;display:flex;align-items:center;justify-content:center}
+.foto-item:hover .overlay{background:rgba(26,71,49,.5)}
+
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:200;display:none;align-items:center;justify-content:center;padding:1rem}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:var(--r);object-fit:contain}
+.lightbox-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:none;color:#fff;font-size:2rem;cursor:pointer;line-height:1}
+.lightbox-prev,.lightbox-next{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border:none;color:#fff;font-size:1.8rem;cursor:pointer;width:48px;height:48px;border-radius:50%;transition:background .2s}
+.lightbox-prev{left:1rem}
+.lightbox-next{right:1rem}
+.lightbox-prev:hover,.lightbox-next:hover{background:rgba(201,153,42,.5)}
+
+/* ATLETAS */
+.atletas-intro{font-size:1rem;color:rgba(255,255,255,.75);max-width:55ch;line-height:1.7;margin-bottom:2.5rem}
+.atleta-nota{margin-top:2.5rem;padding:1rem 1.25rem;background:rgba(201,153,42,.12);border-left:3px solid var(--ouro);border-radius:0 var(--r) var(--r) 0;font-size:.82rem;color:rgba(255,255,255,.65);max-width:60ch}
+
+/* MENINAS */
+.meninas-banner{background:linear-gradient(135deg,var(--verde-md) 0%,var(--verde) 100%);border-radius:var(--r);padding:2.5rem 2rem;margin-bottom:2.5rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap}
+.meninas-banner-txt h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--ouro);letter-spacing:.04em;margin-bottom:.5rem}
+.meninas-banner-txt p{font-size:.92rem;color:rgba(255,255,255,.8);max-width:48ch;line-height:1.65}
+.meninas-emoji{font-size:3.5rem}
+.wpp-cta{display:inline-flex;align-items:center;gap:.6rem;background:#25D366;color:#000;font-weight:700;font-size:.9rem;padding:.8rem 1.75rem;border-radius:var(--r);transition:transform .15s,box-shadow .15s;margin-top:2rem}
+.wpp-cta:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(37,211,102,.4)}
+
+/* HORÁRIOS */
+.horarios-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-bottom:3rem}
+.local-card{background:var(--verde);border-radius:var(--r);overflow:hidden}
+.local-header{background:var(--verde-md);padding:1rem 1.5rem;display:flex;align-items:center;gap:.75rem}
+.local-icon{font-size:1.3rem}
+.local-header h3{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--ouro);letter-spacing:.05em}
+.local-dias{padding:.75rem 0}
+.dia-row{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1.5rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.dia-row:last-child{border-bottom:none}
+.dia-nome{font-weight:600;font-size:.88rem;color:rgba(255,255,255,.9)}
+.dia-hora{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--ouro-lt);letter-spacing:.05em}
+
+/* MAPA */
+.mapa-wrap{margin-top:2.5rem;border-radius:var(--r);overflow:hidden;border:2px solid rgba(26,71,49,.2)}
+.mapa-titulo{background:var(--verde);color:var(--branco);padding:.75rem 1.25rem;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.06em;display:flex;align-items:center;gap:.5rem}
+.mapa-iframe-wrap{position:relative;padding-bottom:45%;background:#e8e4de}
+.mapa-iframe-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* MENINAS DESTAQUES */
+.meninas-destaques{margin:2rem 0;background:rgba(255,255,255,.07);border:1px solid rgba(201,153,42,.25);border-radius:var(--r);padding:1.75rem}
+.meninas-destaques h4{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--ouro);letter-spacing:.05em;margin-bottom:1rem}
+.placeholder-bloco{padding:.85rem 1rem;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.2);border-radius:var(--r);font-size:.82rem;color:rgba(255,255,255,.45);text-align:center;line-height:1.6}
+
+/* REDES SOCIAIS */
+.redes-bloco{margin-top:1.5rem}
+.redes-bloco h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--ouro);letter-spacing:.05em;margin-bottom:1.25rem}
+.redes-lista{display:flex;flex-wrap:wrap;gap:.75rem}
+.rede-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.2rem;border-radius:var(--r);font-size:.85rem;font-weight:700;transition:opacity .15s,transform .15s;border:none;cursor:pointer}
+.rede-btn:hover{opacity:.85;transform:translateY(-1px)}
+.rede-ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
+.rede-tk{background:#010101;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.rede-yt{background:#FF0000;color:#fff}
+.rede-placeholder{background:rgba(255,255,255,.08);color:rgba(255,255,255,.5);border:1px dashed rgba(255,255,255,.2);font-size:.8rem}
+
+/* EQUIPE */
+.equipe-grupos{display:flex;flex-direction:column;gap:2.5rem}
+.grupo-titulo{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:.1em;color:var(--ouro);text-transform:uppercase;margin-bottom:1.25rem;display:flex;align-items:center;gap:.75rem}
+.grupo-titulo::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.12)}
+.equipe-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1.25rem}
+.membro-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:1.5rem 1rem;text-align:center;transition:border-color .2s,background .2s}
+.membro-card:hover{border-color:var(--ouro);background:rgba(201,153,42,.08)}
+.membro-avatar{width:72px;height:72px;border-radius:50%;background:var(--verde-md);margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:2px solid rgba(201,153,42,.35);overflow:hidden}
+.membro-avatar img{width:100%;height:100%;object-fit:cover}
+.membro-nome{font-weight:700;font-size:.9rem;color:var(--branco);margin-bottom:.3rem;line-height:1.3}
+.membro-cargo{font-size:.75rem;color:var(--ouro);font-weight:600;letter-spacing:.04em}
+
+/* CAMPEONATOS */
+.camp-intro{font-size:1rem;color:var(--cinza);max-width:55ch;line-height:1.7;margin-bottom:2.5rem}
+.camp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem}
+.camp-card{background:var(--branco);border-radius:var(--r);overflow:hidden;border:1px solid #E5E7EB;transition:transform .2s,box-shadow .2s}
+.camp-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.camp-foto{height:200px;overflow:hidden;cursor:pointer}
+.camp-foto img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.camp-foto:hover img{transform:scale(1.05)}
+.camp-info{padding:1rem 1.25rem 1.25rem}
+.camp-titulo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--verde);letter-spacing:.04em;margin-bottom:.3rem}
+.camp-resultado{display:inline-block;background:var(--ouro);color:var(--preto);font-size:.72rem;font-weight:700;letter-spacing:.06em;padding:.2rem .6rem;border-radius:2px;text-transform:uppercase}
+.camp-detalhe{font-size:.82rem;color:var(--cinza);margin-top:.5rem}
+
+/* CONTATO */
+.contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.contato-bloco h3{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--ouro);letter-spacing:.05em;margin-bottom:1.25rem}
+.contato-item{display:flex;align-items:flex-start;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.contato-item:last-child{border-bottom:none}
+.contato-icon{font-size:1.3rem;min-width:2rem;text-align:center;margin-top:.05rem}
+.contato-info{flex:1}
+.contato-nome{font-weight:700;font-size:.95rem;color:var(--branco);margin-bottom:.2rem}
+.contato-cargo{font-size:.78rem;color:var(--cinza);margin-bottom:.5rem}
+.wpp-btn{display:inline-flex;align-items:center;gap:.4rem;background:#25D366;color:#000;font-size:.78rem;font-weight:700;padding:.35rem .9rem;border-radius:var(--r);transition:opacity .15s}
+.wpp-btn:hover{opacity:.85}
+.dados-table{width:100%;border-collapse:collapse}
+.dados-table tr{border-bottom:1px solid rgba(255,255,255,.1)}
+.dados-table tr:last-child{border-bottom:none}
+.dados-table td{padding:.6rem 0;vertical-align:top;font-size:.82rem}
+.dados-table td:first-child{color:rgba(255,255,255,.45);font-weight:600;padding-right:1rem;white-space:nowrap;min-width:120px}
+.dados-table td:last-child{color:rgba(255,255,255,.85)}
+
+/* RODAPÉ */
+footer{background:#070D09;padding:2rem 1.5rem;text-align:center}
+.footer-logo{display:flex;flex-direction:column;align-items:center;gap:.5rem;margin-bottom:.6rem}
+.footer-logo img{width:56px;height:56px;object-fit:contain}
+.footer-logo span{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--ouro);letter-spacing:.1em}
+.footer-info{font-size:.75rem;color:rgba(255,255,255,.35);line-height:1.8}
+
+/* BARRA STICKY DE DOAÇÃO */
+.sticky-doe{position:fixed;bottom:0;left:0;right:0;z-index:150;background:var(--preto);border-top:2px solid var(--ouro);padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;transform:translateY(100%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.sticky-doe.show{transform:translateY(0)}
+.sticky-doe-txt{font-size:.82rem;color:rgba(255,255,255,.65);line-height:1.4}
+.sticky-doe-txt strong{display:block;font-size:.92rem;color:var(--branco)}
+.sticky-doe-btn{background:var(--ouro);color:var(--preto);font-weight:800;font-size:.9rem;padding:.65rem 1.5rem;border-radius:var(--r);white-space:nowrap;transition:transform .15s,box-shadow .15s;border:none;cursor:pointer;text-decoration:none;display:inline-block}
+.sticky-doe-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(201,153,42,.5)}
+.sticky-doe-close{background:none;border:none;color:rgba(255,255,255,.4);font-size:1.3rem;cursor:pointer;line-height:1;padding:.25rem;flex-shrink:0}
+.sticky-doe-close:hover{color:var(--branco)}
+
+/* DEPOIMENTOS */
+.depo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:2.5rem}
+.depo-card{background:var(--branco);border-radius:var(--r);padding:2rem 1.75rem;position:relative;border-left:4px solid var(--ouro)}
+.depo-aspas{font-family:'Bebas Neue',sans-serif;font-size:4rem;line-height:.6;color:var(--ouro);opacity:.3;position:absolute;top:1.25rem;right:1.5rem}
+.depo-texto{font-size:1rem;color:#374151;line-height:1.75;font-style:italic;margin-bottom:1.25rem}
+.depo-autor{display:flex;align-items:center;gap:.75rem}
+.depo-avatar{width:40px;height:40px;border-radius:50%;background:var(--verde);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.depo-nome{font-weight:700;font-size:.85rem;color:var(--preto);line-height:1.3}
+.depo-rel{font-size:.75rem;color:var(--cinza)}
+
+/* APOIE — NÍVEIS DE CONTRIBUIÇÃO */
+.apoie-intro{font-size:1.05rem;color:rgba(255,255,255,.75);max-width:55ch;line-height:1.75;margin-bottom:.5rem}
+.apoie-subline{font-size:.85rem;color:rgba(255,255,255,.45);margin-bottom:3rem}
+.planos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-bottom:3rem}
+.plano{border-radius:var(--r);padding:2rem 1.75rem;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);transition:border-color .2s,transform .2s}
+.plano:hover{border-color:var(--ouro);transform:translateY(-3px)}
+.plano.destaque{border:2px solid var(--ouro);background:rgba(201,153,42,.08);position:relative}
+.plano-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--ouro);color:var(--preto);font-size:.68rem;font-weight:800;letter-spacing:.08em;padding:.25rem .9rem;border-radius:20px;text-transform:uppercase;white-space:nowrap}
+.plano-valor{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--ouro);line-height:1;margin-bottom:.2rem}
+.plano-valor span{font-size:1.1rem;font-weight:700;vertical-align:super;font-family:'Inter',sans-serif}
+.plano-periodo{font-size:.78rem;color:rgba(255,255,255,.4);margin-bottom:1.25rem}
+.plano-titulo{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;color:var(--branco);letter-spacing:.04em;margin-bottom:.5rem}
+.plano-desc{font-size:.88rem;color:rgba(255,255,255,.65);line-height:1.6;margin-bottom:1.5rem}
+.plano-impacto{font-size:.82rem;color:var(--ouro-lt);font-weight:600;margin-bottom:1.5rem;padding:.5rem .75rem;background:rgba(201,153,42,.1);border-radius:var(--r)}
+.plano-btn{display:block;text-align:center;background:var(--ouro);color:var(--preto);font-weight:800;font-size:.88rem;padding:.75rem 1.25rem;border-radius:var(--r);transition:opacity .15s,transform .15s}
+.plano.destaque .plano-btn{background:var(--ouro-lt)}
+.plano-btn:hover{opacity:.88;transform:translateY(-1px)}
+.apoie-pix{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:2rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.apoie-pix-txt h4{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--ouro);letter-spacing:.04em;margin-bottom:.4rem}
+.apoie-pix-txt p{font-size:.88rem;color:rgba(255,255,255,.6);line-height:1.6}
+.pix-chave{display:inline-block;background:rgba(201,153,42,.15);border:1px solid rgba(201,153,42,.4);border-radius:var(--r);padding:.5rem 1rem;font-family:monospace;font-size:.95rem;color:var(--ouro-lt);margin-top:.75rem;cursor:pointer;transition:background .2s}
+.pix-chave:hover{background:rgba(201,153,42,.25)}
+.pix-icon{font-size:3rem;flex-shrink:0}
+.apoie-nota{font-size:.78rem;color:rgba(255,255,255,.35);text-align:center;margin-top:1.5rem;line-height:1.7}
+
+/* IMPACTO CONTADOR */
+.impacto-bar{background:var(--verde-md);padding:4rem 0}
+.impacto-numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2rem;text-align:center}
+.imp-num{font-family:'Bebas Neue',sans-serif;font-size:3.5rem;color:var(--ouro);line-height:1}
+.imp-label{font-size:.8rem;color:rgba(255,255,255,.6);font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:.35rem}
+
+/* RESPONSIVO */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .fundacao-grid{grid-template-columns:1fr;gap:2.5rem}
+  .horarios-grid{grid-template-columns:1fr}
+  .contato-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.5rem}
+  .stat-num{font-size:2.2rem}
+  .meninas-banner{flex-direction:column;gap:1rem}
+  .fundacao-nums{grid-template-columns:1fr 1fr}
+  .foto-grid{grid-template-columns:repeat(2,1fr)}
+  .sticky-doe{flex-wrap:wrap;gap:.5rem}
+  .apoie-pix{flex-direction:column;gap:1rem}
+}
+@media(max-width:480px){
+  .hero-cta{flex-direction:column;align-items:center}
+  .foto-grid{grid-template-columns:1fr 1fr}
+  .sticky-doe-txt{font-size:.75rem}
+}
+</style>
+</head>
+<body>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lbClose">✕</button>
+  <button class="lightbox-prev" id="lbPrev">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lightbox-next" id="lbNext">›</button>
+</div>
+
+<!-- BARRA STICKY DOE -->
+<div class="sticky-doe" id="stickyDoe">
+  <div class="sticky-doe-txt">
+    <strong>Apoie o Zona Sul F.C.</strong>
+    Futebol gratuito depende do seu apoio
+  </div>
+  <a href="#apoie" class="sticky-doe-btn" onclick="document.getElementById('stickyDoe').classList.remove('show')">Quero apoiar →</a>
+  <button class="sticky-doe-close" onclick="document.getElementById('stickyDoe').classList.remove('show');localStorage.setItem('zsfc-doe-closed','1')" aria-label="Fechar">✕</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#inicio" class="nav-logo">
+    <img src="logo/logo-web.png" alt="Escudo Zona Sul F.C." class="nav-escudo">
+    <span class="nav-nome">Zona Sul F.C.</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#fundacao">Fundação</a></li>
+    <li><a href="#quem-somos">Quem Somos</a></li>
+    <li><a href="#atletas">Atletas</a></li>
+    <li><a href="#meninas">Meninas</a></li>
+    <li><a href="#horarios">Horários</a></li>
+    <li><a href="#equipe">Equipe</a></li>
+    <li><a href="#campeonatos">Campeonatos</a></li>
+    <li><a href="#apoie" style="color:var(--ouro);font-weight:800">Apoie</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#fundacao" onclick="closeMobile()">A Fundação</a>
+  <a href="#quem-somos" onclick="closeMobile()">Quem Somos</a>
+  <a href="#atletas" onclick="closeMobile()">Nossos Atletas</a>
+  <a href="#meninas" onclick="closeMobile()">Nossas Meninas</a>
+  <a href="#horarios" onclick="closeMobile()">Horários</a>
+  <a href="#equipe" onclick="closeMobile()">Nossa Equipe</a>
+  <a href="#campeonatos" onclick="closeMobile()">Campeonatos</a>
+  <a href="#apoie" onclick="closeMobile()" style="color:var(--ouro);font-weight:700">⭐ Apoie o Clube</a>
+  <a href="#contato" onclick="closeMobile()">Contato</a>
+</div>
+
+<!-- HERO -->
+<section id="inicio" class="hero">
+  <div class="hero-bg" style="background-image:url('fotos/IMG-20261203-WA0012.jpg')"></div>
+  <img src="logo/logo-hero.png" alt="Escudo Zona Sul F.C." class="hero-escudo">
+  <h1>ZONA SUL<br><span>F.C.</span></h1>
+  <p class="hero-sub">Futebol gratuito para crianças e adolescentes das comunidades do Rio de Janeiro</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">+15</div><div class="stat-label">Competições</div></div>
+    <div class="stat"><div class="stat-num">7–16</div><div class="stat-label">Anos de idade</div></div>
+    <div class="stat"><div class="stat-num">2024</div><div class="stat-label">Fundado em</div></div>
+  </div>
+  <div class="hero-cta">
+    <a href="https://wa.me/5521983248789" target="_blank" rel="noopener" class="btn btn-ouro">Inscrever meu filho</a>
+    <a href="#quem-somos" class="btn btn-ghost">Conhecer o projeto</a>
+  </div>
+  <div class="hero-scroll">↓</div>
+</section>
+
+<!-- 1. FUNDAÇÃO -->
+<section id="fundacao" class="sec-verde">
+  <div class="container">
+    <div class="fundacao-grid">
+      <div class="fundacao-texto">
+        <p class="sec-title on-dark">A <span class="ouro">Fundação</span></p>
+        <div class="divider-ouro"></div>
+        <p style="color:rgba(255,255,255,.8);line-height:1.8;font-size:1rem;margin-bottom:1.5rem;">
+          O Zona Sul F.C. foi fundado em <strong style="color:#E8B84B;">6 de dezembro de 2024</strong> por Michel dos Santos, no Aterro do Flamengo, a partir de um time infantil de meninos. O objetivo sempre foi um só: levar o futebol, a custo zero, a crianças que não teriam outra forma de praticar o esporte.
+        </p>
+        <p style="color:rgba(255,255,255,.75);line-height:1.8;font-size:.95rem;">
+          Ao longo de sua trajetória, o clube já participou de mais de 15 competições, consagrando-se campeão na maior parte delas, e se tornou motivo de orgulho para os atletas, suas famílias e as comunidades que representa.
+        </p>
+        <div class="local-fundacao">📍 Fundado no <strong>Aterro do Flamengo</strong> — Rio de Janeiro/RJ</div>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-data">Dez 2024</div><div class="tl-desc">Fundação do clube e primeiro título: <strong style="color:var(--ouro-lt)">Copa Lagoa</strong></div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-data">2025</div><div class="tl-desc">Expansão com novas categorias e time feminino</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-data">Set 2026</div><div class="tl-desc">Abertura oficial do CNPJ e alvará pela Prefeitura do Rio</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-data">Dez 2026</div><div class="tl-desc">Mais de 15 competições e dois times ativos</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="fundacao-foto">
+          <img src="fotos/IMG-20261203-WA0033.jpg" alt="Primeiro time do Zona Sul F.C. — Copa Lagoa, 06/12/2024">
+        </div>
+        <p style="font-size:.78rem;color:rgba(255,255,255,.45);text-align:center;margin-top:.5rem;">Primeiro time — Copa Lagoa, 06/12/2024</p>
+        <div class="fundacao-nums">
+          <div class="num-card"><div class="big">+15</div><div class="lbl">Competições</div></div>
+          <div class="num-card"><div class="big">🏆</div><div class="lbl">Campeão na maioria</div></div>
+          <div class="num-card"><div class="big">2</div><div class="lbl">Times ativos</div></div>
+          <div class="num-card"><div class="big">R$0</div><div class="lbl">Custo p/ famílias</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. QUEM SOMOS -->
+<section id="quem-somos" class="sec-creme">
+  <div class="container">
+    <p class="sec-title on-light">Quem <span style="color:var(--verde)">Somos</span></p>
+    <div class="divider-ouro"></div>
+    <p class="sec-lead">O Zona Sul F.C. é um projeto social gratuito que usa o esporte para transformar a vida de crianças e adolescentes das comunidades do Rio de Janeiro. Mais do que formar atletas, o projeto oferece uma alternativa às crianças, longe dos riscos das ruas, e une diversas comunidades em torno do futebol.</p>
+    <div class="missao-grid">
+      <div class="missao-card"><div class="missao-icon">⚽</div><h3>100% Gratuito</h3><p>Nenhum custo para as famílias. O futebol é um direito, não um privilégio.</p></div>
+      <div class="missao-card"><div class="missao-icon">👦👧</div><h3>7 a 16 Anos</h3><p>Atendemos crianças e adolescentes em times masculino e feminino.</p></div>
+      <div class="missao-card"><div class="missao-icon">🌎</div><h3>Comunidades do Rio</h3><p>Unimos jovens de diversas comunidades da cidade em torno do esporte.</p></div>
+      <div class="missao-card"><div class="missao-icon">🧠</div><h3>Formação Completa</h3><p>Além do campo, oferecemos acompanhamento psicológico e suporte ao desenvolvimento.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ATLETAS -->
+<section id="atletas" class="sec-preto">
+  <div class="container">
+    <p class="sec-title on-dark">Nossos <span class="ouro">Atletas</span></p>
+    <div class="divider-ouro"></div>
+    <p class="atletas-intro">Conheça os atletas que passaram pelo Zona Sul F.C. e ajudaram a escrever a história do clube.</p>
+    <div class="foto-grid" id="galeriaAtletas"></div>
+    <p class="atleta-nota">⚠️ A publicação de nomes depende de autorização por escrito dos pais ou responsáveis (ECA e LGPD). Os nomes serão adicionados após assinatura do Termo de Autorização de Uso de Imagem.</p>
+  </div>
+</section>
+
+<!-- 4. MENINAS -->
+<section id="meninas" class="sec-verde">
+  <div class="container">
+    <p class="sec-title on-dark">Nossas <span class="ouro">Meninas</span></p>
+    <div class="divider-ouro"></div>
+    <div class="meninas-banner">
+      <div class="meninas-emoji">⚽👩</div>
+      <div class="meninas-banner-txt">
+        <h3>O futebol também é delas</h3>
+        <p>As Meninas do Zona Sul vêm ganhando destaque por onde passam, com talento, garra e união. Treinam e competem com a mesma estrutura e o mesmo cuidado — sempre de forma gratuita.</p>
+      </div>
+    </div>
+    <div class="foto-grid" id="galeriaMeninas"></div>
+
+    <!-- DESTAQUES TIME FEMININO — aguardando dados do cliente -->
+    <div class="meninas-destaques">
+      <h4>🏆 Destaques do Time Feminino</h4>
+      <div class="placeholder-bloco">
+        Campeonatos disputados, títulos conquistados e premiações individuais<br>
+        <em style="color:rgba(255,255,255,.3)">(aguardando informações da equipe)</em>
+      </div>
+    </div>
+
+    <a href="https://wa.me/5521994877080" target="_blank" rel="noopener" class="wpp-cta">💬 Sua filha quer jogar? Fale com a gente</a>
+    <p class="atleta-nota" style="margin-top:1.5rem">⚠️ A publicação de nomes depende de autorização por escrito dos pais ou responsáveis (ECA e LGPD).</p>
+  </div>
+</section>
+
+<!-- 5. HORÁRIOS -->
+<section id="horarios" class="sec-branco">
+  <div class="container">
+    <p class="sec-title on-light">Dias de <span style="color:var(--ouro)">Funcionamento</span></p>
+    <div class="divider-ouro"></div>
+    <p class="sec-lead">Os treinos são gratuitos e acontecem em dois locais ao longo da semana.</p>
+    <div class="horarios-grid">
+      <div class="local-card">
+        <div class="local-header"><span class="local-icon">🏟️</span><h3>Quadra da Coroa</h3></div>
+        <div class="local-dias">
+          <div class="dia-row"><span class="dia-nome">Segunda-feira</span><span class="dia-hora">18h – 20h</span></div>
+          <div class="dia-row"><span class="dia-nome">Terça-feira</span><span class="dia-hora">18h – 20h</span></div>
+        </div>
+      </div>
+      <div class="local-card">
+        <div class="local-header"><span class="local-icon">🌿</span><h3>Aterro do Flamengo</h3></div>
+        <div class="local-dias">
+          <div class="dia-row"><span class="dia-nome">Quarta-feira</span><span class="dia-hora">15h – 19h</span></div>
+          <div class="dia-row"><span class="dia-nome">Sexta-feira</span><span class="dia-hora">15h – 19h</span></div>
+        </div>
+      </div>
+    </div>
+    <a href="https://wa.me/5521983248789" target="_blank" rel="noopener" class="wpp-cta" style="margin-top:0">💬 Quero inscrever meu filho</a>
+
+    <!-- MAPA DOS LOCAIS -->
+    <div class="mapa-wrap">
+      <div class="mapa-titulo">📍 Locais de treino</div>
+      <div class="mapa-iframe-wrap">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3675.6!2d-43.1736!3d-22.9298!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m3!3e0!4m0!4m0!5e0!3m2!1spt-BR!2sbr!4v1!5m2!1spt-BR!2sbr&markers=color:green%7Clabel:1%7C-22.9298,-43.1736&markers=color:green%7Clabel:2%7C-22.9519,-43.1738"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Locais de treino do Zona Sul F.C."></iframe>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;background:var(--verde);font-size:.8rem;color:rgba(255,255,255,.75)">
+        <div style="padding:.75rem 1.25rem;border-right:1px solid rgba(255,255,255,.12)"><strong style="color:var(--ouro-lt)">📍 1</strong> Quadra da Comunidade da Coroa<br><span style="color:rgba(255,255,255,.5)">Seg e Ter — 18h às 20h</span></div>
+        <div style="padding:.75rem 1.25rem"><strong style="color:var(--ouro-lt)">📍 2</strong> Aterro do Flamengo<br><span style="color:rgba(255,255,255,.5)">Qua e Sex — 15h às 19h</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. EQUIPE -->
+<section id="equipe" class="sec-preto">
+  <div class="container">
+    <p class="sec-title on-dark">Nossa <span class="ouro">Equipe</span></p>
+    <div class="divider-ouro"></div>
+    <p class="atletas-intro">Por trás de cada treino, jogo e conquista existe uma equipe comprometida com o desenvolvimento esportivo, emocional e social dos nossos atletas.</p>
+    <div class="equipe-grupos">
+      <div>
+        <div class="grupo-titulo">Diretoria</div>
+        <div class="equipe-cards">
+          <div class="membro-card"><div class="membro-avatar">👨</div><div class="membro-nome">Michel dos Santos</div><div class="membro-cargo">Presidente & Fundador</div></div>
+          <div class="membro-card"><div class="membro-avatar">👩</div><div class="membro-nome">Raquel Rinaldi</div><div class="membro-cargo">Vice-Presidente</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="grupo-titulo">Coordenação</div>
+        <div class="equipe-cards">
+          <div class="membro-card"><div class="membro-avatar">👩</div><div class="membro-nome">Ellen Christyne</div><div class="membro-cargo">Coordenadora</div></div>
+          <div class="membro-card"><div class="membro-avatar">👨</div><div class="membro-nome">Cauê Gabriel</div><div class="membro-cargo">Coordenador</div></div>
+          <div class="membro-card"><div class="membro-avatar">👨</div><div class="membro-nome">Natan Gonçalves</div><div class="membro-cargo">Coordenador</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="grupo-titulo">Apoio & Técnico</div>
+        <div class="equipe-cards">
+          <div class="membro-card"><div class="membro-avatar">👩</div><div class="membro-nome">Ema Isabel Rinaldi</div><div class="membro-cargo">Psicóloga</div></div>
+          <div class="membro-card"><div class="membro-avatar">👨</div><div class="membro-nome">Jairo Porto</div><div class="membro-cargo">Treinador</div></div>
+          <div class="membro-card"><div class="membro-avatar">👩</div><div class="membro-nome">Jorgelina Tomaz</div><div class="membro-cargo">Lanches & Organização</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CAMPEONATOS -->
+<section id="campeonatos" class="sec-creme">
+  <div class="container">
+    <p class="sec-title on-light">Nossos <span style="color:var(--verde)">Campeonatos</span></p>
+    <div class="divider-ouro"></div>
+    <p class="camp-intro">Dentro de campo, o Zona Sul F.C. já disputou mais de 15 competições e conquistou a maior parte delas.</p>
+    <div class="camp-grid" id="campGrid"></div>
+  </div>
+</section>
+
+<!-- BARRA IMPACTO -->
+<div class="impacto-bar">
+  <div class="container">
+    <div class="impacto-numeros">
+      <div><div class="imp-num" data-target="60">0</div><div class="imp-label">Crianças atendidas</div></div>
+      <div><div class="imp-num" data-target="15">0</div><div class="imp-label">Competições disputadas</div></div>
+      <div><div class="imp-num" data-target="2">0</div><div class="imp-label">Times ativos</div></div>
+      <div><div class="imp-num" data-target="0">R$ 0</div><div class="imp-label">Custo para as famílias</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DEPOIMENTOS -->
+<section class="sec-creme">
+  <div class="container">
+    <p class="sec-title on-light">O que as <span style="color:var(--ouro)">Famílias</span> Dizem</p>
+    <div class="divider-ouro"></div>
+    <div class="depo-grid">
+      <div class="depo-card">
+        <div class="depo-aspas">"</div>
+        <p class="depo-texto">Desde que meu filho entrou no Zona Sul F.C., ele ficou mais disciplinado, mais focado nos estudos. Ele tem um lugar pra ir, tem propósito. Isso não tem preço.</p>
+        <div class="depo-autor"><div class="depo-avatar">👩</div><div><div class="depo-nome">Mãe de atleta</div><div class="depo-rel">Filho no time masculino</div></div></div>
+      </div>
+      <div class="depo-card">
+        <div class="depo-aspas">"</div>
+        <p class="depo-texto">Minha filha pediu pra jogar futebol e eu não sabia onde. Encontrei o Zona Sul e ela nunca mais quis parar. Hoje ela é capitã do time de meninas.</p>
+        <div class="depo-autor"><div class="depo-avatar">👩</div><div><div class="depo-nome">Mãe de atleta</div><div class="depo-rel">Filha no time feminino</div></div></div>
+      </div>
+      <div class="depo-card">
+        <div class="depo-aspas">"</div>
+        <p class="depo-texto">O Michel e a Raquel tratam cada criança com cuidado e respeito. Não é só futebol — é família. Não existe outro projeto assim que eu conheça no Rio.</p>
+        <div class="depo-autor"><div class="depo-avatar">👨</div><div><div class="depo-nome">Pai de atleta</div><div class="depo-rel">Filho campeão da Copa Lagoa</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APOIE -->
+<section id="apoie" class="sec-preto">
+  <div class="container">
+    <p class="sec-title on-dark">Apoie o <span class="ouro">Zona Sul F.C.</span></p>
+    <div class="divider-ouro"></div>
+    <p class="apoie-intro">Este projeto é 100% gratuito para as crianças. Para que continue existindo, precisamos de apoiadores que acreditam no poder do esporte como ferramenta de transformação social.</p>
+    <p class="apoie-subline">Cada contribuição vai direto para uniformes, materiais esportivos, lanches e inscrições em competições.</p>
+
+    <div class="planos-grid">
+      <div class="plano">
+        <div class="plano-valor"><span>R$</span>50</div>
+        <div class="plano-periodo">por mês</div>
+        <div class="plano-titulo">Amigo do Clube</div>
+        <div class="plano-desc">Sua contribuição mensal garante materiais esportivos para uma semana de treinos.</div>
+        <div class="plano-impacto">⚽ 1 bola de treino por mês</div>
+        <a href="https://wa.me/5521983248789?text=Ol%C3%A1%2C%20quero%20apoiar%20o%20Zona%20Sul%20F.C.%20com%20R%2450%2Fm%C3%AAs" target="_blank" rel="noopener" class="plano-btn">Apoiar com R$50</a>
+      </div>
+      <div class="plano destaque">
+        <div class="plano-badge">⭐ Mais popular</div>
+        <div class="plano-valor"><span>R$</span>150</div>
+        <div class="plano-periodo">por mês</div>
+        <div class="plano-titulo">Padrinho de Atleta</div>
+        <div class="plano-desc">Patrocine uma criança — cobre uniforme, lanche e inscrição em competições por um mês.</div>
+        <div class="plano-impacto">👕 1 criança no campo por 1 mês</div>
+        <a href="https://wa.me/5521983248789?text=Ol%C3%A1%2C%20quero%20ser%20Padrinho%20de%20Atleta%20do%20Zona%20Sul%20F.C.%20com%20R%24150%2Fm%C3%AAs" target="_blank" rel="noopener" class="plano-btn">Ser padrinho</a>
+      </div>
+      <div class="plano">
+        <div class="plano-valor"><span>R$</span>500</div>
+        <div class="plano-periodo">por mês</div>
+        <div class="plano-titulo">Parceiro Institucional</div>
+        <div class="plano-desc">Sua empresa ou organização entra como parceira oficial. Nome e logo no site e nas redes.</div>
+        <div class="plano-impacto">🏆 1 time completo por 1 mês</div>
+        <a href="https://wa.me/5521983248789?text=Ol%C3%A1%2C%20quero%20ser%20Parceiro%20Institucional%20do%20Zona%20Sul%20F.C." target="_blank" rel="noopener" class="plano-btn">Falar sobre parceria</a>
+      </div>
+    </div>
+
+    <div class="apoie-pix">
+      <div class="pix-icon">💚</div>
+      <div class="apoie-pix-txt">
+        <h4>Doe via PIX — qualquer valor</h4>
+        <p>Sem valor mínimo. Qualquer contribuição faz diferença para manter o projeto ativo.</p>
+        <div class="pix-chave" onclick="navigator.clipboard.writeText('69328515000111');this.textContent='✓ Copiado!';setTimeout(()=>this.textContent='CNPJ: 69.328.515/0001-11 (clique para copiar)',1800)" title="Clique para copiar">CNPJ: 69.328.515/0001-11 — clique para copiar</div>
+      </div>
+    </div>
+
+    <p class="apoie-nota">
+      Zona Sul F.C. Ltda · CNPJ 69.328.515/0001-11 · Alvará Municipal proc. nº 04/814.520/2026<br>
+      Todos os recursos são aplicados diretamente na manutenção do projeto esportivo social.
+    </p>
+  </div>
+</section>
+
+<!-- 8. CONTATO -->
+<section id="contato" class="sec-preto">
+  <div class="container">
+    <p class="sec-title on-dark">Nosso <span class="ouro">Contato</span></p>
+    <div class="divider-ouro"></div>
+    <p class="atletas-intro">Quer inscrever seu filho ou sua filha, ser voluntário ou apoiar o Zona Sul F.C.? Fale com a gente:</p>
+    <div class="contato-grid">
+      <div class="contato-bloco">
+        <h3>Fale Conosco</h3>
+        <div class="contato-item"><div class="contato-icon">📱</div><div class="contato-info"><div class="contato-nome">Michel dos Santos</div><div class="contato-cargo">Presidente</div><a href="https://wa.me/5521983248789" target="_blank" rel="noopener" class="wpp-btn">💬 +55 21 98324-8789</a></div></div>
+        <div class="contato-item"><div class="contato-icon">📱</div><div class="contato-info"><div class="contato-nome">Raquel Rinaldi</div><div class="contato-cargo">Vice-Presidente</div><a href="https://wa.me/5521994877080" target="_blank" rel="noopener" class="wpp-btn">💬 +55 21 99487-7080</a></div></div>
+        <div class="contato-item"><div class="contato-icon">📍</div><div class="contato-info"><div class="contato-nome">Sede Administrativa</div><div class="contato-cargo">Rua do Russel, 710, apto. 202 — Glória, Rio de Janeiro/RJ — CEP 22.210-010</div></div></div>
+      </div>
+      <div class="contato-bloco">
+        <h3>Dados Oficiais</h3>
+        <table class="dados-table">
+          <tr><td>Razão social</td><td>Zona Sul F.C. Ltda</td></tr>
+          <tr><td>CNPJ</td><td>69.328.515/0001-11</td></tr>
+          <tr><td>Natureza jurídica</td><td>Sociedade Empresária Limitada — ME</td></tr>
+          <tr><td>Situação</td><td>✅ Ativa</td></tr>
+          <tr><td>Insc. Municipal</td><td>1665521-0</td></tr>
+          <tr><td>Alvará</td><td>Proc. nº 04/814.520/2026, em 25/09/2026</td></tr>
+          <tr><td>Atividade</td><td>85.91-1-00 — Ensino de esportes</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <img src="logo/logo-web.png" alt="Escudo Zona Sul F.C.">
+    <span>Zona Sul F.C. Ltda</span>
+  </div>
+  <div class="footer-info">CNPJ 69.328.515/0001-11 · Rio de Janeiro/RJ<br>Fundado em 6 de dezembro de 2024 · Futebol gratuito para crianças e adolescentes</div>
+</footer>
+
+<script>
+// STICKY DOE
+(function(){
+  if(localStorage.getItem('zsfc-doe-closed'))return;
+  const bar=document.getElementById('stickyDoe');
+  let shown=false;
+  window.addEventListener('scroll',function(){
+    if(!shown&&window.scrollY>400){shown=true;bar.classList.add('show')}
+  },{passive:true});
+})();
+
+// CONTADORES ANIMADOS
+(function(){
+  const els=document.querySelectorAll('.imp-num[data-target]');
+  if(!els.length)return;
+  const run=el=>{
+    const target=+el.dataset.target;
+    if(target===0)return;
+    const dur=1600;const start=performance.now();
+    const tick=now=>{
+      const p=Math.min((now-start)/dur,1);
+      const ease=1-Math.pow(1-p,3);
+      el.textContent=Math.round(ease*target)+(target===15?'+':'');
+      if(p<1)requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){run(e.target);obs.unobserve(e.target)}});
+  },{threshold:.5});
+  els.forEach(el=>obs.observe(el));
+})();
+
+// HAMBURGER
+const hamburger=document.getElementById('hamburger'),mobileMenu=document.getElementById('mobileMenu');
+hamburger.addEventListener('click',()=>mobileMenu.classList.toggle('open'));
+function closeMobile(){mobileMenu.classList.remove('open')}
+
+// NAV ATIVO
+const sections=document.querySelectorAll('section[id]'),navLinks=document.querySelectorAll('.nav-links a');
+new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+e.target.id?'var(--ouro-lt)':''})})},{threshold:.3}).observe?sections.forEach(s=>{new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>{a.style.color=a.getAttribute('href')==='#'+e.target.id?'var(--ouro-lt)':''})})},{threshold:.3}).observe(s)}):null;
+
+// LIGHTBOX
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg');
+let lbImgs=[],lbIdx=0;
+function openLb(arr,idx){lbImgs=arr;lbIdx=idx;lbImg.src=arr[idx];lb.classList.add('open')}
+document.getElementById('lbClose').onclick=()=>lb.classList.remove('open');
+document.getElementById('lbPrev').onclick=()=>{lbIdx=(lbIdx-1+lbImgs.length)%lbImgs.length;lbImg.src=lbImgs[lbIdx]};
+document.getElementById('lbNext').onclick=()=>{lbIdx=(lbIdx+1)%lbImgs.length;lbImg.src=lbImgs[lbIdx]};
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')document.getElementById('lbPrev').click();if(e.key==='ArrowRight')document.getElementById('lbNext').click()});
+
+// GALERIA ATLETAS (fotos de treinos e jogos)
+const fotosAtletas=[
+  'fotos/IMG-20261203-WA0010.jpg',
+  'fotos/IMG-20261203-WA0012.jpg',
+  'fotos/IMG-20261203-WA0013.jpg',
+  'fotos/IMG-20261203-WA0015.jpg',
+  'fotos/IMG-20261203-WA0017.jpg',
+  'fotos/IMG-20261203-WA0018.jpg',
+  'fotos/IMG-20261203-WA0019.jpg',
+  'fotos/IMG-20261203-WA0021.jpg',
+  'fotos/IMG-20261203-WA0022.jpg',
+  'fotos/IMG-20261203-WA0023.jpg',
+  'fotos/IMG-20261203-WA0024.jpg',
+  'fotos/IMG-20261203-WA0025.jpg',
+  'fotos/IMG-20261203-WA0026.jpg',
+  'fotos/IMG-20261203-WA0027.jpg',
+  'fotos/IMG-20261203-WA0028.jpg',
+  'fotos/IMG-20261203-WA0029.jpg',
+  'fotos/IMG-20261203-WA0030.jpg',
+  'fotos/IMG-20261203-WA0031.jpg',
+  'fotos/IMG-20261203-WA0032.jpg',
+  'fotos/IMG-20261203-WA0034.jpg',
+  'fotos/IMG-20261203-WA0035.jpg',
+];
+const galeriaAtletas=document.getElementById('galeriaAtletas');
+fotosAtletas.forEach((src,i)=>{
+  const d=document.createElement('div');d.className='foto-item';
+  d.innerHTML=`<img src="${src}" alt="Atletas Zona Sul F.C." loading="lazy"><div class="overlay"></div>`;
+  d.addEventListener('click',()=>openLb(fotosAtletas,i));
+  galeriaAtletas.appendChild(d);
+});
+
+// GALERIA MENINAS
+const fotosMeninas=[
+  'fotos/IMG-20261203-WA0036.jpg',
+  'fotos/IMG-20261203-WA0037.jpg',
+  'fotos/IMG-20261203-WA0038.jpg',
+  'fotos/IMG-20261203-WA0039.jpg',
+  'fotos/IMG-20261203-WA0040.jpg',
+  'fotos/IMG-20261203-WA0041.jpg',
+  'fotos/IMG-20261203-WA0042.jpg',
+  'fotos/IMG-20261203-WA0043.jpg',
+  'fotos/IMG-20261203-WA0044.jpg',
+  'fotos/IMG-20261203-WA0045.jpg',
+];
+const galeriaMeninas=document.getElementById('galeriaMeninas');
+fotosMeninas.forEach((src,i)=>{
+  const d=document.createElement('div');d.className='foto-item';
+  d.innerHTML=`<img src="${src}" alt="Nossas Meninas — Zona Sul F.C." loading="lazy"><div class="overlay"></div>`;
+  d.addEventListener('click',()=>openLb(fotosMeninas,i));
+  galeriaMeninas.appendChild(d);
+});
+
+// CAMPEONATOS
+const camps=[
+  {foto:'fotos/IMG-20261203-WA0011.jpg',nome:'Copa Lagoa',resultado:'Campeão',detalhe:'06 de dezembro de 2024 — Primeiro título do clube'},
+  {foto:'fotos/IMG-20261203-WA0033.jpg',nome:'Torneio Infantil',resultado:'Campeão',detalhe:'Primeiro time — Aterro do Flamengo'},
+  {foto:'fotos/IMG-20261203-WA0012.jpg',nome:'Campeonato CETRAF',resultado:'Participação',detalhe:'Monstros em Campo — time de meninos'},
+  {foto:'fotos/IMG-20261203-WA0013.jpg',nome:'Destaque Individual',resultado:'Prêmiado',detalhe:'Atleta com medalha e troféu — CETRAF'},
+  {foto:'fotos/IMG-20261203-WA0015.jpg',nome:'Torneio Sub-16',resultado:'Campeão',detalhe:'Atleta campeão com troféu'},
+  {foto:'fotos/IMG-20261203-WA0036.jpg',nome:'Copa Feminina',resultado:'Campeãs',detalhe:'Time feminino com medalhas de ouro'},
+];
+const campGrid=document.getElementById('campGrid');
+const allCampFotos=camps.map(c=>c.foto);
+camps.forEach((c,i)=>{
+  const d=document.createElement('div');d.className='camp-card';
+  d.innerHTML=`<div class="camp-foto"><img src="${c.foto}" alt="${c.nome}" loading="lazy"></div><div class="camp-info"><div class="camp-titulo">${c.nome}</div><span class="camp-resultado">${c.resultado}</span><div class="camp-detalhe">${c.detalhe}</div></div>`;
+  d.querySelector('.camp-foto').addEventListener('click',()=>openLb(allCampFotos,i));
+  campGrid.appendChild(d);
+});
+</script>
+</body>
+</html>
